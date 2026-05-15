@@ -1,0 +1,45 @@
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+node_modules
+.next
+dist
+build
+out
+.env
+*.log
+
+# Temporary or cache files
+*.tmp
+*.temp
+*.cache
+*.bak
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment files (keep .env.example if present)
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.lnk
+allfiles.txt

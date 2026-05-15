@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-primary: 'Figtree', sans-serif;
+
+  /* Font Sizes (responsive using clamp) */
+  --fs-h1: clamp(2.5rem, 5vw, 3.5rem);
+  --fs-h2: clamp(2rem, 4vw, 2.75rem);
+  --fs-h3: clamp(1.5rem, 3vw, 2rem);
+  --fs-body: clamp(1rem, 1.2vw, 1.125rem);
+  --fs-small: clamp(0.875rem, 1vw, 0.95rem);
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Line Heights */
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+
+  /* Letter Spacing */
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-primary);
+  }
+
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-tight);
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-tight);
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-tight);
+  }
+
+  p {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+  }
+
+  button, input, label, nav {
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-body);
+    letter-spacing: var(--ls-normal);
+  }
+}
+
+@theme {
+    --color-primaryOrange: #f04f35;
+    --color-deepOrange: #ff6200;
+    --color-darkBg: #050505;
+
+    --font-inter: "Inter", sans-serif;
+    --font-figtree: "Figtree", sans-serif;
+}
+
+@layer components {
+    .layout-grid {
+        @apply container mx-auto px-[20px] md:px-0 max-w-[1700px];
+    }
+
+    /* VARIABLE 1: Main Hero Titles */
+    .txt-xl {
+        @apply text-4xl md:text-7xl font-medium leading-none tracking-normal font-inter;
+    }
+
+    /* VARIABLE 2: Section Headings */
+    .txt-lg {
+        @apply text-[30px] md:text-[38px] lg:text-[40px] font-medium leading-normal tracking-normal font-figtree;
+    }
+
+    /* VARIABLE 3: Sub-headings / Card Titles */
+    .txt-sm {
+        @apply text-[18px] md:text-[20px]  font-medium font-figtree;
+    }
+
+    /* VARIABLE 4: Standard Body Text */
+    .txt-body {
+        @apply text-[18px] md:text-[24px] font-normal opacity-80 font-figtree;
+    }
+
+    /* Utility: Hide Scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Standard Vertical Layout */
+    html, body {
+        min-height: 100%;
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    .section-full {
+        width: 100%;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* Word Reveal Animation */
+    .animate-word {
+        opacity: 0;
+        transform: translateY(20px);
+        transition-property: opacity, transform;
+        transition-duration: 0.5s;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-block;
+        white-space: pre-wrap;
+    }
+
+    .reveal-words.is-visible .animate-word {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
