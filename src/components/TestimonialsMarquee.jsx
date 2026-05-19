@@ -1,49 +1,25 @@
 "use client";
 import React, { useEffect, useState } from "react";
 
-const FALLBACK_TESTIMONIALS = [
-  {
-    quote:
-      "Momentor completely changed my perspective on career planning. The personalised guidance I received was unlike anything I'd experienced before.",
-    author: "Arjun Mehta",
-    role: "GCRP Graduate · Now working in Dubai",
-  },
-  {
-    quote:
-      "The journalism content here is raw and honest. No sugarcoating — just the real picture of what the industry looks like today.",
-    author: "Priya Nair",
-    role: "Media Studies Student",
-  },
-  {
-    quote:
-      "Within three months of joining Momentor, I landed an international internship. The future skills training gave me a real edge.",
-    author: "Faisal Al Rashid",
-    role: "GSRP Participant",
-  },
-  {
-    quote:
-      "I was completely lost about what career to choose. Momentor's mentors didn't just advise — they listened and helped me discover myself.",
-    author: "Shreya Pillai",
-    role: "Career Mentorship Client",
-  },
-  {
-    quote:
-      "The education journalism articles exposed me to realities no college ever talked about. It's essential reading for every student.",
-    author: "Rohan Thomas",
-    role: "Final Year Engineering Student",
-  },
-  {
-    quote:
-      "Truly world-class mentorship without borders. I'm based in Kerala and the global exposure through Momentor was phenomenal.",
-    author: "Ananya Krishnan",
-    role: "GHRT Alumni · Hospitality Sector",
-  },
-];
+const WP_BASE_URL = "http://localhost/wordpress/wp-json/wp/v2";
 
-function TestimonialCard({ quote, author, role }) {
+function TestimonialCard({ quote, author, role, photo }) {
   return (
     <div className="shrink-0 w-[320px] md:w-[400px] bg-[#111111] border border-white/5 p-8 md:p-10 flex flex-col gap-6 hover:border-primaryOrange/30 transition-colors duration-500">
-      <span className="text-primaryOrange text-5xl leading-none font-serif select-none">&ldquo;</span>
+      <div className="flex items-center justify-between">
+        <span className="text-primaryOrange text-5xl leading-none font-serif select-none">
+          &ldquo;
+        </span>
+        {photo && (
+          <div className="w-12 h-12 rounded-full overflow-hidden border border-white/10">
+            <img
+              src={photo}
+              alt={author}
+              className="w-full h-full object-cover grayscale"
+            />
+          </div>
+        )}
+      </div>
       <p className="text-white/70 text-base md:text-lg leading-relaxed flex-1">
         {quote}
       </p>
@@ -58,7 +34,48 @@ function TestimonialCard({ quote, author, role }) {
 }
 
 export default function TestimonialsMarquee({ category }) {
-  const [testimonials, setTestimonials] = useState(FALLBACK_TESTIMONIALS);
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchTestimonials() {
+      try {
+        let url = `${WP_BASE_URL}/testmonials?_embed&per_page=20`;
+
+        if (category && category !== "All") {
+          const catRes = await fetch(
+            `${WP_BASE_URL}/testimonial_category?slug=${category.toLowerCase()}`,
+          );
+          const catData = await catRes.json();
+          if (Array.isArray(catData) && catData.length > 0) {
+            url += `&testimonial_category=${catData[0].id}`;
+          }
+        }
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (Array.isArray(data)) {
+          const mapped = data.map((item) => ({
+            quote: item.acf?.quote || "No testimonial content provided.",
+            author: item.acf?.author || item.title?.rendered || "Anonymous",
+            role: item.acf?.role || "Verified Student",
+            photo: item.acf?.photo || null,
+          }));
+          setTestimonials(mapped);
+        }
+      } catch (err) {
+        console.error("Failed to fetch testimonials", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchTestimonials();
+  }, [category]);
+
+  if (loading) return null;
+  if (testimonials.length === 0) return null;
 
   // Duplicate for seamless infinite scroll
   const doubled = [...testimonials, ...testimonials];

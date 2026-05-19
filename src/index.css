@@ -76,27 +76,28 @@
 
 @layer components {
     .layout-grid {
-        @apply container mx-auto px-[20px] md:px-0 max-w-[1700px];
+        @apply w-full max-w-[1980px] mx-auto px-6 md:px-10 lg:px-12;
     }
 
     /* VARIABLE 1: Main Hero Titles */
     .txt-xl {
-        @apply text-4xl md:text-7xl font-medium leading-none tracking-normal font-inter;
+       @apply text-4xl md:text-7xl lg:text-[5rem] font-medium leading-[1.05] tracking-tight font-inter;
     }
+    
 
     /* VARIABLE 2: Section Headings */
     .txt-lg {
-        @apply text-[30px] md:text-[38px] lg:text-[40px] font-medium leading-normal tracking-normal font-figtree;
+        @apply text-[28px] md:text-[36px] lg:text-[40px] font-medium leading-[1.15] tracking-tight font-figtree;
     }
 
     /* VARIABLE 3: Sub-headings / Card Titles */
     .txt-sm {
-        @apply text-[18px] md:text-[20px]  font-medium font-figtree;
+        @apply text-base md:text-[18px] font-medium tracking-normal font-figtree;
     }
 
     /* VARIABLE 4: Standard Body Text */
     .txt-body {
-        @apply text-[18px] md:text-[24px] font-normal opacity-80 font-figtree;
+        @apply text-[15px] sm:text-[16px] md:text-[18px] font-normal leading-relaxed opacity-70 font-figtree;
     }
 
     /* Utility: Hide Scrollbar */
@@ -137,5 +138,65 @@
     .reveal-words.is-visible .animate-word {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    /* Webflow IOH Button exact recreation */
+    .button_hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 100px;
+        padding: 12px 24px;
+        min-width: 170px;
+        height: 52px;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .button_hero:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .text_button div {
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: capitalize;
+        transition: color 0.4s ease;
+    }
+
+    .arrow_button {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+    }
+
+    .button_hero:hover .arrow_button {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .arrow_button img {
+        width: 12px;
+        height: 12px;
+        filter: invert(1);
+        opacity: 0.8;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .button_hero:hover .arrow_button img {
+        opacity: 1;
+        transform: translate3d(2px, -2px, 0);
     }
 }

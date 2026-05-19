@@ -37,6 +37,14 @@ export const features = [
 ];
 
 export const programs = [
+    {
+    title: "Civic Senses",
+    highlight: "Readiness",
+    suffix: "Program (CSRP)",
+    description:
+      "Prepare young minds to lead with social discipline, ethical civic values, community action networks, and robust public responsibility to create lasting change.",
+    img: team2,
+  },
   {
     title: "Global",
     highlight: "Career Readiness",
@@ -60,6 +68,14 @@ export const programs = [
     description:
       "Gain practical skills, service confidence, and international exposure to thrive in global hospitality, retail, and customer-focused industries.",
     img: team1,
+  },
+  {
+    title: "Civic Senses",
+    highlight: "Readiness",
+    suffix: "Program (CSRP)",
+    description:
+      "Prepare young minds to lead with social discipline, ethical civic values, community action networks, and robust public responsibility to create lasting change.",
+    img: team2,
   },
 ];
 

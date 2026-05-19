@@ -206,7 +206,10 @@ export default function JournalismHub() {
   const [hubMeta, setHubMeta] = useState({ title: "Journalism", subTitle: "Truth Matters" });
   const [categories, setCategories] = useState(["All"]);
   const [filter, setFilter] = useState("All");
+  const [galleryFilter, setGalleryFilter] = useState("All");
+  const [testimonialCategory, setTestimonialCategory] = useState("Journalism"); // Default fallback
   const [loading, setLoading] = useState(true);
+
 
   useEffect(() => {
     async function fetchData() {
@@ -215,7 +218,7 @@ export default function JournalismHub() {
           fetch(`${WP_BASE_URL}/posts?_embed&per_page=30`),
           fetch(`${WP_BASE_URL}/categories`),
           fetch(`${WP_BASE_URL}/story?_embed&per_page=20`),
-          fetch(`${WP_BASE_URL}/journalism?_embed&per_page=12`),
+          fetch(`${WP_BASE_URL}/journalism?_embed&per_page=24`),
           fetch(`${WP_BASE_URL}/pages?slug=journalism-hub`)
         ]);
 
@@ -286,7 +289,11 @@ export default function JournalismHub() {
             title: page.acf?.hub_hero_title || "Journalism",
             subTitle: page.acf?.hub_hero_subtitle || "Truth Matters"
           });
+          if (page.testimonial_category) {
+            setTestimonialCategory(page.testimonial_category);
+          }
         }
+
       } catch (err) {
         console.error("WP Fetch failed", err);
         setNewsPosts([
@@ -331,6 +338,17 @@ export default function JournalismHub() {
       ? newsPosts
       : newsPosts.filter((n) => n.category === filter);
 
+  // Derive unique categories from live journalism CPT data
+  const galleryCategories = [
+    "All",
+    ...Array.from(new Set(galleryPhotos.map((p) => p.category).filter(Boolean))),
+  ];
+
+  const filteredGallery =
+    galleryFilter === "All"
+      ? galleryPhotos
+      : galleryPhotos.filter((p) => p.category === galleryFilter);
+
   return (
     <div className="bg-[#0A0A0A] text-white selection:bg-primaryOrange selection:text-white min-h-screen font-figtree">
       <Header />
@@ -341,11 +359,11 @@ export default function JournalismHub() {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 grayscale"
+          className="absolute inset-0 w-full h-full object-cover z-0 brightness-[0.9] contrast-[1.1]"
         >
-          <source src="/journalism_hero.mp4" type="video/mp4" />
+          <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A] z-1"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/10 z-1"></div>
 
         <div className="layout-grid relative z-20 flex flex-col lg:flex-row items-baseline justify-between gap-12">
           <div className="flex-1 lg:max-w-[70%]">
@@ -385,6 +403,7 @@ export default function JournalismHub() {
           </div>
         </section>
 
+        {/* ── OUR INVESTIGATIONS ─────────────────────────────────── */}
         <section className="layout-grid pb-40 border-t border-white/5 reveal-section">
           <div className="flex items-end gap-6 mb-10">
             <h2 className="txt-md md:txt-xl owners-heading text-primaryOrange tracking-tighter">
@@ -398,137 +417,186 @@ export default function JournalismHub() {
             ))}
           </div>
         </section>
+        {/* ── END OUR INVESTIGATIONS ─────────────────────────────── */}
 
-        {/* {!loading && filteredNews.length > 0 && (
-          <section className="layout-grid mb-40 reveal-section">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              
-              <div className="lg:col-span-8 flex flex-col gap-6 group cursor-pointer">
-                <div className="relative aspect-[16/9] overflow-hidden border border-white/5">
-                  <Image 
-                    src={getSrc(filteredNews[0].img)} 
-                    alt={filteredNews[0].headline} 
-                    fill 
-                    className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[2s]" 
-                    priority 
-                  />
-                  <div className="absolute top-6 left-6 block">
-                    <span className="bg-[#E10600] text-white text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 flex items-center gap-2">
-                      <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
-                      BREAKING
-                    </span>
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <h1 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight group-hover:text-primaryOrange transition-colors decoration-primaryOrange/30 underline-offset-8 group-hover:underline">
-                    {filteredNews[0].headline}
-                  </h1>
-                  <div 
-                    className="text-white/50 leading-relaxed text-xl line-clamp-3"
-                    dangerouslySetInnerHTML={{ __html: filteredNews[0].desc }}
-                  />
-                </div>
-              </div> */}
-
-        {/* <div className="lg:col-span-4 space-y-8 border-l border-white/5 lg:pl-10">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Latest Investigations</h4>
-                <div className="space-y-8">
-                  {filteredNews.slice(1, 5).map(art => (
-                    <div key={art.id} className="group cursor-pointer space-y-2 pb-6 border-b border-white/5 last:border-0">
-                      <h3 className="text-xl font-medium leading-snug group-hover:text-primaryOrange transition-colors line-clamp-2">{art.headline}</h3>
-                      <div className="flex items-center justify-between text-[9px] text-white/30 uppercase font-bold tracking-widest">
-                        <span>{art.date}</span>
-                        <span>{art.category}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+        {/* ── JOURNALISM MAGAZINE GRID ─────────────────────────── */}
+        {galleryPhotos.length > 0 && (
+          <section className="layout-grid pb-20 border-t border-white/5 reveal-section">
+            {/* Section header + category filter */}
+            <div className="pt-10 mb-10">
+              <div className="flex items-end justify-between mb-8">
+                <h2 className="txt-md md:txt-lg owners-heading text-white tracking-tighter">
+                  Latest{" "}
+                  <span className="text-primaryOrange italic">Reports</span>
+                </h2>
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/30">
+                  {filteredGallery.length} articles
+                </span>
               </div>
-            </div>
-          </section>
-        )} */}
 
-        <section className="layout-grid pb-20 border-t border-white/5 reveal-section">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 relative">
-            <div className="lg:col-span-8 space-y-24">
-              <nav className="flex items-center gap-10 border-b border-white/5 overflow-x-auto no-scrollbar scroll-smooth">
-                {categories.map((f) => (
+              {/* Category pill filter */}
+              <div className="flex flex-wrap gap-2">
+                {galleryCategories.map((cat) => (
                   <button
-                    key={f}
-                    onClick={() => setFilter(f)}
-                    className={`text-[13px] md:text-[16px] font-bold uppercase tracking-[0.3em] pb-8 border-b-2 transition-all duration-500 whitespace-nowrap
-                      ${filter === f ? "border-primaryOrange text-white" : "border-transparent text-white/40 hover:text-white"}`}
+                    key={cat}
+                    onClick={() => setGalleryFilter(cat)}
+                    className={`px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest border transition-colors duration-200
+                      ${
+                        galleryFilter === cat
+                          ? "bg-primaryOrange border-primaryOrange text-white"
+                          : "bg-transparent border-white/20 text-white/50 hover:border-primaryOrange hover:text-white"
+                      }`}
                   >
-                    {f}
+                    {cat}
                   </button>
                 ))}
-              </nav>
-
-              <div className="flex flex-col gap-16">
-                {galleryPhotos.map((news) => (
-                  <NewsCard key={news.id} article={news} />
-                ))}
-                {filteredNews.length <= 5 && !loading && (
-                  <div className="col-span-full py-20 text-center">
-                    <p className="text-white/20 text-lg italic uppercase tracking-widest">
-                      No more news in {filter} yet.
-                    </p>
-                  </div>
-                )}
               </div>
             </div>
 
-            <aside className="lg:col-span-4 lg:pl-10">
-              <div className="lg:sticky lg:top-32 space-y-20">
-                <div className="space-y-10">
-                  <h2 className="text-xs font-bold uppercase tracking-[0.5em] text-white">
-                    What's{" "}
-                    <span className="bg-primaryOrange italic px-2">
-                      Trending
+          
+            {filteredGallery[0] && (
+              <a
+                href={`/journalism/article/${filteredGallery[0].slug}`}
+                className="group block mb-8 relative overflow-hidden border border-white/5 hover:border-primaryOrange/30 transition-colors duration-500"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                  {/* Image */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
+                    {filteredGallery[0].img ? (
+                      <img
+                        src={filteredGallery[0].img}
+                        alt={filteredGallery[0].headline}
+                        className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.2s]"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-zinc-900" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0A0A0A]/60" />
+                 
+                    <span className="absolute top-4 left-4 bg-primaryOrange text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1">
+                      {filteredGallery[0].category}
                     </span>
-                  </h2>
-                  <div className="space-y-12">
-                    {newsPosts.slice(0, 5).map((n, i) => (
-                      <div
-                        key={n.id}
-                        className="group cursor-pointer flex gap-8 items-start"
-                      >
-                        <span className="text-4xl font-light text-white/5 group-hover:text-primaryOrange transition-colors">
-                          0{i + 1}
-                        </span>
-                        <div className="space-y-2">
-                          <span className="text-[9px] font-bold text-primaryOrange uppercase tracking-widest">
-                            {n.category}
-                          </span>
-                          <h4 className="text-lg font-medium leading-tight text-white/80 group-hover:text-white transition-colors line-clamp-2">
-                            {n.headline}
-                          </h4>
-                        </div>
-                      </div>
-                    ))}
+                  </div>
+                 
+                  <div className="p-8 md:p-12 flex flex-col justify-between bg-[#111111]">
+                    <div className="space-y-4">
+                      <span className="text-white/30 text-[10px] uppercase tracking-widest font-bold">
+                        {filteredGallery[0].date}
+                      </span>
+                      <h3 className="text-2xl md:text-4xl font-medium leading-tight text-white group-hover:text-primaryOrange transition-colors line-clamp-3">
+                        {filteredGallery[0].headline}
+                      </h3>
+                      {filteredGallery[0].desc && (
+                        <p
+                          className="text-white/40 text-sm md:text-base leading-relaxed line-clamp-3"
+                          dangerouslySetInnerHTML={{ __html: filteredGallery[0].desc }}
+                        />
+                      )}
+                    </div>
+                    <div className="mt-8 flex items-center gap-3 text-primaryOrange font-bold text-[10px] uppercase tracking-widest">
+                      <span>Read Full Report</span>
+                      <span className="text-lg leading-none">→</span>
+                    </div>
                   </div>
                 </div>
+              </a>
+            )}
 
-                <div className="p-10 bg-[#121212] border border-white/5 relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primaryOrange/10 blur-3xl group-hover:bg-primaryOrange/20 transition-all"></div>
-                  <div className="relative z-10 space-y-6">
-                    <h3 className="text-2xl font-bold leading-tight uppercase tracking-tighter italic">
-                      The Career{" "}
-                      <span className="text-primaryOrange">Blackbox</span>
-                    </h3>
-                    <p className="text-sm text-white/40 leading-relaxed">
-                      Hidden trends, salary leaks, and the cold truths of 2026
-                      hiring delivered direct.
-                    </p>
-                    <button className="w-full bg-white text-black py-4 text-xs font-bold uppercase tracking-widest hover:bg-primaryOrange hover:text-white transition-all">
-                      Join The Network
-                    </button>
-                  </div>
-                </div>
+          
+            {filteredGallery.length > 1 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                {filteredGallery.slice(1, 3).map((article) => (
+                  <a
+                    key={article.id}
+                    href={`/journalism/article/${article.slug}`}
+                    className="group block border border-white/5 hover:border-primaryOrange/30 transition-colors duration-500 overflow-hidden"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden bg-zinc-900">
+                      {article.img ? (
+                        <img
+                          src={article.img}
+                          alt={article.headline}
+                          className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.2s]"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 bg-zinc-900" />
+                      )}
+                    </div>
+                    <div className="p-6 bg-[#111111] space-y-3">
+                      <div className="flex items-center gap-3">
+                        <span className="text-primaryOrange text-[9px] font-bold uppercase tracking-widest">
+                          {article.category}
+                        </span>
+                        <span className="text-white/20 text-[9px]">·</span>
+                        <span className="text-white/30 text-[9px] uppercase tracking-widest">
+                          {article.date}
+                        </span>
+                      </div>
+                      <h3 className="text-lg md:text-xl font-medium leading-snug text-white group-hover:text-primaryOrange transition-colors line-clamp-2">
+                        {article.headline}
+                      </h3>
+                    </div>
+                  </a>
+                ))}
               </div>
-            </aside>
-          </div>
-        </section>
+            )}
+
+            {/* 3-column grid for remaining articles */}
+            {filteredGallery.length > 3 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredGallery.slice(3).map((article) => (
+                  <a
+                    key={article.id}
+                    href={`/journalism/article/${article.slug}`}
+                    className="group block border border-white/5 hover:border-primaryOrange/30 transition-colors duration-500 overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-zinc-900">
+                      {article.img ? (
+                        <img
+                          src={article.img}
+                          alt={article.headline}
+                          className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-[1s]"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 bg-zinc-900" />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <span className="absolute top-3 left-3 bg-primaryOrange text-white text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">
+                        {article.category}
+                      </span>
+                    </div>
+                    <div className="p-5 bg-[#111111] space-y-2">
+                      <span className="text-white/25 text-[9px] uppercase tracking-widest font-bold">
+                        {article.date}
+                      </span>
+                      <h3 className="text-base md:text-lg font-medium leading-snug text-white group-hover:text-primaryOrange transition-colors line-clamp-2">
+                        {article.headline}
+                      </h3>
+                      {article.desc && (
+                        <p
+                          className="text-white/30 text-xs leading-relaxed line-clamp-2"
+                          dangerouslySetInnerHTML={{ __html: article.desc }}
+                        />
+                      )}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Empty state */}
+            {!loading && filteredGallery.length === 0 && (
+              <p className="text-white/20 italic text-center py-20">
+                No journalism posts in &ldquo;{galleryFilter}&rdquo; yet.
+              </p>
+            )}
+          </section>
+        )}
+        {/* ── END JOURNALISM MAGAZINE GRID ─────────────────────── */}
+        {/* COMMENTED OUT: featured post + sidebar section removed
+          <section>...</section>
+        */}
+
       </main>
 
 
@@ -566,7 +634,8 @@ export default function JournalismHub() {
       </section>
 
       <AddTestimonialCTA />
-      <TestimonialsMarquee category="Journalism" />
+      <TestimonialsMarquee category={testimonialCategory} />
+
       <Footer />
     </div>
   );

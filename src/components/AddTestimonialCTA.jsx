@@ -12,69 +12,123 @@ export default function AddTestimonialCTA() {
   };
 
   return (
-    <section className="py-16 md:py-24 border-t border-white/5">
-      <div className="layout-grid">
-        <div className="max-w-3xl mx-auto text-center space-y-6">
-          <h2 className="txt-lg text-white">
-            Share Your{" "}
-            <span className="bg-primaryOrange text-white italic px-2 py-1">
-              Story
-            </span>
+    <section className="relative py-24 md:py-40 overflow-hidden bg-black">
+      {/* Background Grid Vortex Effect */}
+      <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,87,34,0.1)_0%,transparent_70%)]"></div>
+        <div className="vortex-grid"></div>
+      </div>
+
+      <div className="layout-grid relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Logo/Icon placeholder */}
+          <div className="mb-8 flex justify-center">
+            <div className="w-12 h-12 flex flex-col gap-1 items-center justify-center border-2 border-primaryOrange/50 rounded-lg">
+              <div className="w-6 h-1 bg-primaryOrange"></div>
+              <div className="w-6 h-1 bg-primaryOrange opacity-80"></div>
+              <div className="w-6 h-1 bg-primaryOrange opacity-60"></div>
+            </div>
+          </div>
+
+          <h2 className="text-[12vw] md:text-8xl font-medium tracking-tighter leading-[0.9] text-white mb-12 owners-heading">
+            Share your <br />
+            <span className="italic text-primaryOrange">Momentor Story</span>
           </h2>
-          <p className="txt-body text-white/60">
-            Have you been impacted by our journalism or programs? We'd love to
-            hear from you.
-          </p>
 
           {submitted ? (
-            <div className="bg-primaryOrange/10 border border-primaryOrange/30 px-8 py-10 text-white">
-              <p className="text-lg font-semibold">
-                Thank you! Your testimonial has been received.
+            <div className="max-w-xl mx-auto bg-primaryOrange text-black p-10 clip-path-button">
+              <p className="text-2xl font-bold tracking-tight">
+                Submission Received.
               </p>
-              <p className="text-white/50 text-sm mt-2">
-                We review submissions and publish approved ones shortly.
+              <p className="text-black/70 font-medium mt-2">
+                We'll review and publish your story soon.
               </p>
             </div>
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="grid grid-cols-1 gap-5 text-left mt-8"
+              className="max-w-2xl mx-auto space-y-8"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   required
                   type="text"
                   placeholder="Your Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="bg-[#111] border border-white/10 text-white px-5 py-4 placeholder:text-white/30 focus:outline-none focus:border-primaryOrange transition-colors"
+                  className="w-full bg-white/5 border border-white/10 text-white px-6 py-5 focus:outline-none focus:border-primaryOrange/50 transition-colors font-medium text-lg"
                 />
                 <input
                   type="text"
-                  placeholder="Your Role / Program (optional)"
+                  placeholder="Your Role (optional)"
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className="bg-[#111] border border-white/10 text-white px-5 py-4 placeholder:text-white/30 focus:outline-none focus:border-primaryOrange transition-colors"
+                  className="w-full bg-white/5 border border-white/10 text-white px-6 py-5 focus:outline-none focus:border-primaryOrange/50 transition-colors font-medium text-lg"
                 />
               </div>
               <textarea
                 required
                 rows={4}
-                placeholder="Your testimonial..."
+                placeholder="Write your story here..."
                 value={form.quote}
                 onChange={(e) => setForm({ ...form, quote: e.target.value })}
-                className="bg-[#111] border border-white/10 text-white px-5 py-4 placeholder:text-white/30 focus:outline-none focus:border-primaryOrange transition-colors resize-none"
+                className="w-full bg-white/5 border border-white/10 text-white px-6 py-5 focus:outline-none focus:border-primaryOrange/50 transition-colors font-medium text-lg resize-none"
               />
-              <button
-                type="submit"
-                className="self-start bg-primaryOrange text-white px-10 py-4 font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-all duration-300"
-              >
-                Submit Testimonial
-              </button>
+
+              <div className="flex flex-col items-center gap-4">
+                <button
+                  type="submit"
+                  className="group relative bg-primaryOrange text-black px-12 py-5 font-bold uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 clip-path-button"
+                >
+                  Submit Story{" "}
+                  <span className="ml-2 group-hover:translate-x-1 inline-block transition-transform">
+                    ↵
+                  </span>
+                </button>
+                <p className="text-[10px] uppercase tracking-[0.4em] text-white/30 font-bold">
+                  Approved stories will be featured in the marquee
+                </p>
+              </div>
             </form>
           )}
         </div>
       </div>
+
+      <style jsx>{`
+        .vortex-grid {
+          width: 100%;
+          height: 100%;
+          background-image:
+            linear-gradient(
+              to right,
+              rgba(255, 87, 34, 0.1) 1px,
+              transparent 1px
+            ),
+            linear-gradient(
+              to bottom,
+              rgba(255, 87, 34, 0.1) 1px,
+              transparent 1px
+            );
+          background-size: 40px 40px;
+          mask-image: radial-gradient(circle at center, black, transparent 80%);
+          transform: perspective(1000px) rotateX(60deg) scale(2);
+          transform-origin: center top;
+          animation: grid-scroll 20s linear infinite;
+        }
+
+        @keyframes grid-scroll {
+          0% {
+            background-position: 0 0;
+          }
+          100% {
+            background-position: 0 40px;
+          }
+        }
+
+        .clip-path-button {
+          clip-path: polygon(0 0, 100% 0, 100% 70%, 95% 100%, 0 100%);
+        }
+      `}</style>
     </section>
   );
 }

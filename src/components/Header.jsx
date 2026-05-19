@@ -104,107 +104,119 @@ const Header = ({ theme = "dark" }) => {
 
   const navLinks = [
     { title: "Home", href: "/" },
-    { title: "Journalism", href: "/journalism" },
-    { title: "About us", href: "/about", subMenu: "about" },
+    { title: "About", href: "/about" },
     { title: "Services", href: "/services", subMenu: "services" },
+    { title: "Testimonials", href: "/testimonials" },
+    { title: "FAQ", href: "/faq" },
   ];
 
   return (
     <>
       <header
-        className={`fixed  top-0 left-0 w-full z-[9999] transition-all duration-300 ease-in-out
-        ${hide ? "-translate-y-full" : "translate-y-0"}
-        ${shadow ? "bg-[#121212]/30 backdrop-blur-[12px] border-b border-white/20 shadow-lg" : "bg-transparent"}`}
+        className={`fixed top-0 left-0 w-full z-[9999] transition-all duration-300 ease-in-out
+        ${hide ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="layout-grid">
-          <div className="flex items-center justify-between py-[20px] md:py-[50px]">
-            <Link href="/" className="relative w-40 md:w-60 h-12">
-              <Image
-                src={getSrc(logo)}
-                alt="Logo"
-                fill
-                className="object-contain"
-              />
-            </Link>
-
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1 txt-sm">
-              <Link
-                href="/"
-                className={`px-6 py-3 transition-colors hover:text-primaryOrange ${pathname === "/" ? "text-primaryOrange" : "text-white"}`}
-              >
-                Home
-              </Link>
-              <Link
-                href="/journalism"
-                className={`px-6 py-3 transition-colors hover:text-primaryOrange ${pathname.startsWith("/journalism") ? "text-primaryOrange" : "text-white"}`}
-              >
-                Journalism
-              </Link>
-              <div
-                className="relative"
-                onMouseEnter={() => handleMouseEnter("about")}
-                onMouseLeave={handleMouseLeave}
-              >
-                <Link
-                  href="/about"
-                  className={`px-8 py-3 cursor-pointer transition-all duration-300 inline-block ${
-                    activeMenu === "about"
-                      ? "bg-[#DDD6CC] text-black"
-                      : pathname.startsWith("/about")
-                        ? "text-primaryOrange"
-                        : "text-white hover:text-primaryOrange"
-                  }`}
-                >
-                  About us
-                </Link>
-              </div>
-
-              <div
-                className="relative"
-                onMouseEnter={() => handleMouseEnter("services")}
-                onMouseLeave={handleMouseLeave}
-              >
-                <Link
-                  href="/services"
-                  className={`px-8 py-3 cursor-pointer transition-all duration-300 inline-block ${
-                    activeMenu === "services"
-                      ? "bg-[#DDD6CC] text-black"
-                      : pathname.startsWith("/services")
-                        ? "text-primaryOrange"
-                        : "text-white hover:text-primaryOrange"
-                  }`}
-                >
-                  Services
-                </Link>
-              </div>
-              <div className="pl-6">
-                <Button text="Get Started " />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={toggleMobileMenu}
-              className={`relative cursor-pointer lg:hidden flex flex-col items-end justify-center gap-1.5 w-12 h-12 group z-[10000]`}
-              aria-label="Toggle Menu"
+        <div
+          className={`transition-all duration-300 ease-in-out ${
+            shadow
+              ? "bg-black/80 backdrop-blur-[12px]  shadow-lg"
+              : "bg-transparent"
+          }`}
+        >
+          <div className="layout-grid">
+            <div
+              className={`flex items-center justify-between transition-all duration-300 ${
+                shadow ? "py-3 md:py-4" : "py-[20px] md:py-[18px]"
+              }`}
             >
-              <span
-                className={`h-0.5 bg-white transition-all duration-300 origin-right ${
-                  isMobileMenuOpen ? "w-8 -rotate-45 -translate-y-[1px]" : "w-8"
-                }`}
-              ></span>
-              <span
-                className={`h-0.5 bg-white transition-all duration-300 ${
-                  isMobileMenuOpen ? "w-0 opacity-0" : "w-6"
-                }`}
-              ></span>
-              <span
-                className={`h-0.5 bg-white transition-all duration-300 origin-right ${
-                  isMobileMenuOpen ? "w-8 rotate-45 translate-y-[1px]" : "w-4"
-                }`}
-              ></span>
-            </button>
+              {/* Logo - Left */}
+              <div className="flex-1">
+                <Link href="/" className="relative w-36 md:w-44 h-8 block">
+                  <Image
+                    src={getSrc(logo)}
+                    alt="Logo"
+                    fill
+                    className="object-contain object-left"
+                  />
+                </Link>
+              </div>
+
+              {/* Desktop Navigation - Center */}
+              <div className="hidden lg:flex items-center justify-center gap-4 flex-1">
+                {navLinks.map((link, idx) => (
+                  <div
+                    key={idx}
+                    className="relative"
+                    onMouseEnter={() =>
+                      link.subMenu && handleMouseEnter(link.subMenu)
+                    }
+                    onMouseLeave={() => link.subMenu && handleMouseLeave()}
+                  >
+                    <Link
+                      href={link.href}
+                      className={`px-0 py-2 transition-all duration-300 tracking-normal text-[1em] font-medium font-inter ${
+                        activeMenu === link.subMenu
+                          ? "text-primaryOrange"
+                          : pathname === link.href ||
+                              (link.href !== "/" &&
+                                pathname.startsWith(link.href))
+                            ? "text-primaryOrange"
+                            : "text-white hover:text-primaryOrange"
+                      }`}
+                    >
+                      {link.title}
+                    </Link>
+                  </div>
+                ))}
+              </div>
+
+              {/* Right Section: About & CTA Button */}
+              <div className="hidden lg:flex items-center justify-end gap-4 flex-1">
+                <Link
+                  href="/journalism"
+                  className={`text-[15px] tracking-normal font-medium font-inter transition-colors duration-300 ${
+                    pathname === "/journalism"
+                      ? "text-primaryOrange"
+                      : "text-white hover:text-primaryOrange"
+                  }`}
+                >
+                  Journalism
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="flex items-center gap-2 bg-white/10 text-white px-5 py-2.5 text-[15px] font-medium tracking-normal hover:bg-white/20 transition-all duration-300 rounded-md font-inter"
+                >
+                  <span className="text-[14px] font-normal">↳</span> Create your
+                  mission
+                </Link>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleMobileMenu}
+                className={`relative cursor-pointer lg:hidden flex flex-col items-end justify-center gap-1.5 w-12 h-12 group z-[10000]`}
+                aria-label="Toggle Menu"
+              >
+                <span
+                  className={`h-0.5 bg-white transition-all duration-300 origin-right ${
+                    isMobileMenuOpen
+                      ? "w-8 -rotate-45 -translate-y-[1px]"
+                      : "w-8"
+                  }`}
+                ></span>
+                <span
+                  className={`h-0.5 bg-white transition-all duration-300 ${
+                    isMobileMenuOpen ? "w-0 opacity-0" : "w-6"
+                  }`}
+                ></span>
+                <span
+                  className={`h-0.5 bg-white transition-all duration-300 origin-right ${
+                    isMobileMenuOpen ? "w-8 rotate-45 translate-y-[1px]" : "w-4"
+                  }`}
+                ></span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -214,7 +226,7 @@ const Header = ({ theme = "dark" }) => {
             if (timeoutRef.current) clearTimeout(timeoutRef.current);
           }}
           onMouseLeave={() => setActiveMenu(null)}
-          className={`absolute top-30 left-0 w-full bg-gradient-to-r from-[#FFFFF] to-[#121212] border-t border-white/20 overflow-hidden  z-[50] transition-all duration-300 ${
+          className={`absolute top-full left-0 w-full bg-gradient-to-b from-[#121212] to-black border-t border-white/10 overflow-hidden z-[50] transition-all duration-500 ease-in-out ${
             activeMenu
               ? "pointer-events-auto opacity-100 max-h-[600px]"
               : "pointer-events-none opacity-0 max-h-0"
@@ -336,6 +348,30 @@ const Header = ({ theme = "dark" }) => {
                 </div>
               );
             })}
+
+            {/* Added Journalism & Contact explicitly to the Mobile Menu */}
+            <Link
+              href="/journalism"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`text-3xl font-medium transition-colors tracking-tight py-2 ${
+                pathname === "/journalism"
+                  ? "text-primaryOrange"
+                  : "text-white hover:text-primaryOrange"
+              }`}
+            >
+              Journalism
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`text-3xl font-medium transition-colors tracking-tight py-2 ${
+                pathname === "/contact"
+                  ? "text-primaryOrange"
+                  : "text-white hover:text-primaryOrange"
+              }`}
+            >
+              Contact
+            </Link>
 
             <div className="mt-8 flex flex-col gap-8">
               <Button
