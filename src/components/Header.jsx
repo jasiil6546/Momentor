@@ -3,8 +3,9 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import Button from "./Button";
 import logo from "../assets/Frame.svg";
+import BtnText from "./BtnText";
+import BtnBox from "./BtnBox";
 
 const getSrc = (img) =>
   typeof img === "string"
@@ -28,18 +29,20 @@ const Header = ({ theme = "dark" }) => {
     const scrollHandler = () => {
       const currentScroll = window.scrollY;
 
-      if (currentScroll <= 0) {
+      if (currentScroll <= 50) {
         setHide(false);
         setShadow(false);
-      } else if (currentScroll > lastScroll) {
+      } else if (currentScroll > lastScroll + 10) {
         setHide(true);
         setShadow(false);
-      } else if (currentScroll < lastScroll) {
+      } else if (currentScroll < lastScroll - 10) {
         setHide(false);
         setShadow(true);
       }
 
-      lastScroll = currentScroll;
+      if (Math.abs(currentScroll - lastScroll) > 10 || currentScroll <= 50) {
+        lastScroll = currentScroll;
+      }
     };
 
     const onScroll = () => {
@@ -99,6 +102,7 @@ const Header = ({ theme = "dark" }) => {
       { title: "Mentorship", href: "/services/mentorship" },
       { title: "Career Guidance", href: "/services/career-guidance" },
       { title: "Academy", href: "/services/academy" },
+      { title: "Civic Senses", href: "/services/civic-sense" },
     ],
   };
 
@@ -118,8 +122,10 @@ const Header = ({ theme = "dark" }) => {
       >
         <div
           className={`transition-all duration-300 ease-in-out ${
-            shadow
-              ? "bg-black/80 backdrop-blur-[12px]  shadow-lg"
+            theme === "light"
+              ? "bg-[#050505] border-b border-white/5 shadow-lg"
+              : shadow
+              ? "bg-black/80 backdrop-blur-[12px] shadow-lg"
               : "bg-transparent"
           }`}
         >
@@ -152,20 +158,36 @@ const Header = ({ theme = "dark" }) => {
                     }
                     onMouseLeave={() => link.subMenu && handleMouseLeave()}
                   >
-                    <Link
-                      href={link.href}
-                      className={`px-0 py-2 transition-all duration-300 tracking-normal text-[1em] font-medium font-inter ${
-                        activeMenu === link.subMenu
-                          ? "text-primaryOrange"
-                          : pathname === link.href ||
-                              (link.href !== "/" &&
-                                pathname.startsWith(link.href))
-                            ? "text-primaryOrange"
-                            : "text-white hover:text-primaryOrange"
-                      }`}
-                    >
-                      {link.title}
-                    </Link>
+                    {link.subMenu ? (
+                      <button
+                        type="button"
+                        onClick={() => handleClick(link.subMenu)}
+                        className={`px-0 py-2 transition-all duration-300 tracking-normal text-[1em] font-medium font-inter cursor-pointer bg-transparent border-none focus:outline-none ${
+                          activeMenu === link.subMenu
+                            ? "text-primary-orange"
+                            : pathname === link.href ||
+                                (link.href !== "/" &&
+                                  pathname.startsWith(link.href))
+                              ? "text-primary-orange"
+                              : "text-white hover:text-primary-orange"
+                        }`}
+                      >
+                        {link.title}
+                      </button>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className={`px-0 py-2 transition-all duration-300 tracking-normal text-[1em] font-medium font-inter ${
+                          pathname === link.href ||
+                          (link.href !== "/" &&
+                            pathname.startsWith(link.href))
+                            ? "text-primary-orange"
+                            : "text-white hover:text-primary-orange"
+                        }`}
+                      >
+                        {link.title}
+                      </Link>
+                    )}
                   </div>
                 ))}
               </div>
@@ -176,20 +198,20 @@ const Header = ({ theme = "dark" }) => {
                   href="/journalism"
                   className={`text-[15px] tracking-normal font-medium font-inter transition-colors duration-300 ${
                     pathname === "/journalism"
-                      ? "text-primaryOrange"
-                      : "text-white hover:text-primaryOrange"
+                      ? "text-primary-orange"
+                      : "text-white hover:text-primary-orange"
                   }`}
                 >
                   Journalism
                 </Link>
 
-                <Link
-                  href="/contact"
-                  className="flex items-center gap-2 bg-white/10 text-white px-5 py-2.5 text-[15px] font-medium tracking-normal hover:bg-white/20 transition-all duration-300 rounded-md font-inter"
-                >
-                  <span className="text-[14px] font-normal">↳</span> Create your
-                  mission
-                </Link>
+                <BtnText 
+                  href="/contact" 
+                  variant="white" 
+                  text="Create your mission"
+                  arrowPos="left"
+                  className="hidden md:flex" 
+                />
               </div>
 
               <button
@@ -273,7 +295,7 @@ const Header = ({ theme = "dark" }) => {
           setIsMobileMenuOpen(false);
           e.stopPropagation();
         }}
-        className={`fixed top-0 left-0 w-full h-[100vh] z-[9998] bg-black/30 overflow-hidden transition-opacity duration-500 ease-in-out ${
+        className={`fixed top-0 left-0 w-full h-[100vh] z-[9998] bg-black/40 backdrop-blur-sm overflow-hidden transition-opacity duration-500 ease-in-out ${
           isMobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -281,11 +303,24 @@ const Header = ({ theme = "dark" }) => {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`fixed top-0 right-0 w-full md:w-[400px] bg-black transform transition-transform duration-500 ease-in-out z-[9999] h-[100svh] overflow-y-auto ${
+          className={`fixed top-0 right-0 w-full md:w-[400px] bg-[#1c1c1c] transform transition-transform duration-500 ease-in-out z-[9999] h-[100svh] overflow-y-auto flex flex-col ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="p-[30px] pt-24 flex flex-col gap-6">
+          {/* Close Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="absolute top-6 right-6 p-2 text-white/50 hover:text-white transition-colors z-50"
+            aria-label="Close menu"
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div className="p-[30px] pt-[80px] flex flex-col flex-1">
+            <div className="flex flex-col gap-1">
             {navLinks.map((link, idx) => {
               const isActive =
                 link.href === "/"
@@ -297,7 +332,7 @@ const Header = ({ theme = "dark" }) => {
                     <>
                       <button
                         onClick={() => toggleMobileSubMenu(link.subMenu)}
-                        className={`flex items-center justify-between text-3xl font-medium transition-colors tracking-tight text-left w-full py-2 ${pathname.startsWith(link.href) ? "text-primaryOrange" : "text-white hover:text-primaryOrange"}`}
+                        className={`flex items-center justify-between text-[32px] md:text-[36px] font-medium transition-colors tracking-tight text-left w-full py-1 ${pathname.startsWith(link.href) ? "text-primary-orange" : "text-white hover:text-primary-orange"}`}
                       >
                         {link.title}
                         <span
@@ -311,14 +346,13 @@ const Header = ({ theme = "dark" }) => {
                         </span>
                       </button>
                       <div
-                        className={`flex flex-col gap-4 overflow-hidden transition-all duration-500 ${
+                        className={`flex flex-col gap-3 overflow-hidden transition-all duration-500 ${
                           activeMobileSubMenu === link.subMenu
-                            ? "max-h-[500px] mt-4 opacity-100"
+                            ? "max-h-[500px] mt-2 mb-4 opacity-100"
                             : "max-h-0 opacity-0"
                         }`}
                       >
                         {menus[link.subMenu].map((sub, sIdx) => {
-                          // Extract base path to handle anchor tags accurately
                           const subPath = sub.href.split("#")[0];
                           const isSubActive =
                             pathname === subPath ||
@@ -328,7 +362,7 @@ const Header = ({ theme = "dark" }) => {
                               key={sIdx}
                               href={sub.href}
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className={`text-xl transition-colors pl-4 border-l py-1 ${isSubActive ? "text-primaryOrange border-primaryOrange" : "text-zinc-400 hover:text-primaryOrange border-white/10"}`}
+                              className={`text-[20px] transition-colors pl-4 border-l-2 py-1 ${isSubActive ? "text-primary-orange border-primary-orange" : "text-white/60 hover:text-primary-orange border-white/10"}`}
                             >
                               {sub.title}
                             </Link>
@@ -340,7 +374,7 @@ const Header = ({ theme = "dark" }) => {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`text-3xl font-medium transition-colors tracking-tight py-2 ${isActive ? "text-primaryOrange" : "text-white hover:text-primaryOrange"}`}
+                      className={`text-[32px] md:text-[36px] font-medium transition-colors tracking-tight py-1 ${isActive ? "text-primary-orange" : "text-white hover:text-primary-orange"}`}
                     >
                       {link.title}
                     </Link>
@@ -353,10 +387,10 @@ const Header = ({ theme = "dark" }) => {
             <Link
               href="/journalism"
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`text-3xl font-medium transition-colors tracking-tight py-2 ${
+              className={`text-[32px] md:text-[36px] font-medium transition-colors tracking-tight py-1 ${
                 pathname === "/journalism"
-                  ? "text-primaryOrange"
-                  : "text-white hover:text-primaryOrange"
+                  ? "text-primary-orange"
+                  : "text-white hover:text-primary-orange"
               }`}
             >
               Journalism
@@ -364,27 +398,42 @@ const Header = ({ theme = "dark" }) => {
             <Link
               href="/contact"
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`text-3xl font-medium transition-colors tracking-tight py-2 ${
+              className={`text-[32px] md:text-[36px] font-medium transition-colors tracking-tight py-1 ${
                 pathname === "/contact"
-                  ? "text-primaryOrange"
-                  : "text-white hover:text-primaryOrange"
+                  ? "text-primary-orange"
+                  : "text-white hover:text-primary-orange"
               }`}
             >
               Contact
             </Link>
+            </div>
 
-            <div className="mt-8 flex flex-col gap-8">
-              <Button
-                text="Get Started"
-                className="w-full justify-center py-4"
-              />
-
-              <div className="flex justify-between items-center border-t border-white/10 pt-6 opacity-50">
-                <p className="text-xs uppercase tracking-[0.3em] text-white">
-                  Momentor
-                </p>
-                <p className="text-xs text-white">© 2026</p>
+            <div className="mt-auto pt-12">
+              <p className="text-white text-[14px] font-bold tracking-tight mb-4">Follow Us</p>
+              <div className="flex items-center gap-3">
+                <a href="https://www.instagram.com/momentor_global?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-[#f4f4f4] rounded-full flex items-center justify-center text-[#1a1a1a] hover:bg-white transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="#" className="w-12 h-12 bg-[#f4f4f4] rounded-full flex items-center justify-center text-[#1a1a1a] hover:bg-white transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="#" className="w-12 h-12 bg-[#f4f4f4] rounded-full flex items-center justify-center text-[#1a1a1a] hover:bg-white transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                </a>
+                <a href="#" className="w-12 h-12 bg-[#f4f4f4] rounded-full flex items-center justify-center text-[#1a1a1a] hover:bg-white transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
               </div>
+
+              <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="mt-8 flex justify-between items-end w-full h-[80px] bg-[#f4f4f4] rounded-[6px] p-4 group hover:bg-white transition-colors shadow-lg">
+                <span className="text-[#1a1a1a] text-[15px] font-medium tracking-tight font-inter">Student Login</span>
+                <div className="text-[#1a1a1a] group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-300">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 10 20 15 15 20"></polyline>
+                    <path d="M4 4v7a4 4 0 0 0 4 4h12"></path>
+                  </svg>
+                </div>
+              </Link>
             </div>
           </div>
         </div>

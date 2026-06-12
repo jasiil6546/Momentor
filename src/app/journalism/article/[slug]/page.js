@@ -1,12 +1,11 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
-import Header from "../../../../components/Header";
-import Footer from "../../../../components/Footer";
+
 import Image from "next/image";
 import Link from "next/link";
 
-const WP_BASE_URL = "http://localhost/wordpress/wp-json/wp/v2";
+const WP_BASE_URL = "http://api.momentor.in/wp-json/wp/v2";
 
 const getSrc = (img) => {
   if (!img) return null;
@@ -63,7 +62,7 @@ export default function JournalismArticle() {
   if (loading) {
     return (
       <div className="bg-[#0A0A0A] min-h-screen text-white flex items-center justify-center">
-        <div className="w-12 h-[1px] bg-primaryOrange animate-pulse"></div>
+        <div className="w-12 h-[1px] bg-primary-orange animate-pulse"></div>
       </div>
     );
   }
@@ -72,7 +71,7 @@ export default function JournalismArticle() {
     return (
       <div className="bg-[#0A0A0A] min-h-screen text-white flex flex-col items-center justify-center space-y-8">
         <h1 className="text-4xl owners-heading">Article Not Found</h1>
-        <Link href="/journalism" className="text-xs uppercase tracking-widest text-primaryOrange border-b border-primaryOrange/30 pb-1">
+        <Link href="/journalism" className="text-xs uppercase tracking-widest text-primary-orange border-b border-primary-orange/30 pb-1">
           Back to Journalism
         </Link>
       </div>
@@ -80,15 +79,15 @@ export default function JournalismArticle() {
   }
 
   return (
-    <div className="bg-[#0A0A0A] text-white selection:bg-primaryOrange selection:text-white min-h-screen font-figtree">
-      <Header />
+    <div className="bg-[#0A0A0A] text-white selection:bg-primary-orange selection:text-white min-h-screen font-figtree">
+
 
       <main className="pt-32 pb-48">
         <article className="layout-grid">
           {/* Header Section */}
           <div className="max-w-4xl mb-20 space-y-8">
             <div className="flex items-center gap-4">
-              <span className="text-primaryOrange text-[10px] font-bold uppercase tracking-[0.4em]">
+              <span className="text-primary-orange text-[10px] font-bold uppercase tracking-[0.4em]">
                 {article.category}
               </span>
               <span className="w-8 h-[1px] bg-white/10"></span>
@@ -133,8 +132,8 @@ export default function JournalismArticle() {
               <div className="border-t border-white/10 pt-8 space-y-6">
                 <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30">Share Analysis</p>
                 <div className="flex gap-6 text-xs font-bold uppercase tracking-widest text-white/60">
-                  <button className="hover:text-primaryOrange transition-colors">X / Twitter</button>
-                  <button className="hover:text-primaryOrange transition-colors">LinkedIn</button>
+                  <button className="hover:text-primary-orange transition-colors">X / Twitter</button>
+                  <button className="hover:text-primary-orange transition-colors">LinkedIn</button>
                 </div>
               </div>
 
@@ -144,7 +143,7 @@ export default function JournalismArticle() {
                   Momentor is committed to exposing the realities of the modern workforce. 
                   We believe clarity is the first step to success.
                 </p>
-                <Link href="/journalism" className="block text-[10px] font-bold uppercase tracking-[0.3em] text-primaryOrange border-b border-primaryOrange/30 w-fit pb-1">
+                <Link href="/journalism" className="block text-[10px] font-bold uppercase tracking-[0.3em] text-primary-orange border-b border-primary-orange/30 w-fit pb-1">
                   View All Reports
                 </Link>
               </div>
@@ -153,7 +152,7 @@ export default function JournalismArticle() {
         </article>
       </main>
 
-      <Footer />
+
     </div>
   );
 }

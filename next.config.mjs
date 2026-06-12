@@ -1,7 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // output: 'export', // Removed to allow dynamic API routes
+  reactStrictMode: true,
+  output: 'export', // <--- Added this to generate the 'out' folder
+
+  // Compress responses
+  compress: true,
+
+  // Prevent exposing powered-by header
+  poweredByHeader: false,
+
   images: {
+    // When using output: 'export', images MUST be unoptimized 
+    // because the Next.js Image Optimization API requires a Node.js server to run
     unoptimized: true, 
     remotePatterns: [
       {
@@ -12,6 +22,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
+        pathname: '**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'momentor.in',
         pathname: '**',
       },
       {

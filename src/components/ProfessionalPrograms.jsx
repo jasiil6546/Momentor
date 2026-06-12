@@ -1,8 +1,12 @@
 "use client";
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { programs } from "../data/content";
+import BtnText from "./BtnText";
+import BtnPill from "./BtnPill";
+import BtnBox from "./BtnBox";
 
 const getSrc = (img) =>
   typeof img === "string"
@@ -48,8 +52,8 @@ export default function ProfessionalPrograms() {
       isTransitioning.current = true;
       gsap.to(sliderRef.current, {
         x: targetX,
-        duration: 0.6, // Quick smooth transition
-        ease: "power3.inOut",
+        duration: 0.9, // Smoother, slightly slower transition
+        ease: "power4.inOut",
         overwrite: true,
         onComplete: () => {
           isTransitioning.current = false;
@@ -117,43 +121,47 @@ export default function ProfessionalPrograms() {
               }, 5000);
             }
           }}
-          className={`program-card flex flex-col shrink-0 w-[280px] sm:w-[320px] md:w-[380px] bg-zinc-900 border border-white/5 rounded-2xl p-4 transition-all duration-500 cursor-pointer relative ${
-            isActive ? "opacity-100 border-white/10" : "opacity-45 hover:opacity-75"
+          className={`program-card flex flex-col shrink-0 w-[calc(100vw-32px)] sm:w-[320px] md:w-[380px] transition-all duration-700 ease-in-out cursor-pointer relative md:bg-zinc-900 md:border md:border-white/5 md:rounded-2xl md:p-4 bg-transparent border-none p-0 ${
+            isActive ? "opacity-100 md:border-white/10" : "opacity-45 hover:opacity-75"
           }`}
         >
-          {/* Card Image Wrapper */}
-          <div className="w-full aspect-[4/3] overflow-hidden rounded-xl relative mb-4">
-            <Image
-              src={getSrc(program.img)}
-              alt={program.title}
-              fill
-              className={`object-cover transition-all duration-700 ${
-                isActive ? "grayscale-0 scale-105" : "grayscale"
-              }`}
-            />
+          {/* Main Card (Image + Title) */}
+          <div className="w-full bg-zinc-900 rounded-2xl p-4 border border-white/5 shadow-sm md:bg-transparent md:border-none md:p-0 md:shadow-none md:rounded-none">
+            {/* Card Image Wrapper */}
+            <div className="w-full aspect-[4/3] overflow-hidden rounded-xl relative mb-4">
+              <Image
+                src={getSrc(program.img)}
+                alt={program.title}
+                fill
+                className={`object-cover transition-all duration-1000 ease-in-out ${
+                  isActive ? "grayscale-0 scale-105" : "grayscale"
+                }`}
+              />
+            </div>
+
+            {/* Card Title */}
+            <h3 className="font-figtree font-medium text-[18px] md:text-[20px] text-white">
+              {program.title} {program.highlight} <span className="text-white/40 text-[18px] block font-inter mt-0.5">{program.suffix}</span>
+            </h3>
           </div>
 
-          {/* Card Title (Left-aligned, inside the card wrapper exactly like reference) */}
-          <h3 className="font-figtree font-medium text-[16px] md:text-[18px] text-white">
-            {program.title} {program.highlight} <span className="text-white/40 text-[13px] block font-inter mt-0.5">{program.suffix}</span>
-          </h3>
-
-          {/* Bottom Drawer (Absolute below the card to prevent layout shift) */}
-          <div className="absolute top-[100%] left-0 w-full pt-4 z-10 pointer-events-none">
+          {/* Bottom Drawer (Relative on mobile, Absolute on desktop) */}
+          <div className="w-full pt-4 z-10 pointer-events-none md:absolute md:top-[100%] md:left-0">
             {isActive && (
-              <div className="w-full bg-zinc-900/90 backdrop-blur-md border border-white/10 rounded-xl p-5 shadow-2xl space-y-4 animate-slide-up select-text pointer-events-auto">
+              <div className="w-full bg-zinc-900 border border-white/5 md:bg-zinc-900/90 md:backdrop-blur-md md:border-white/10 rounded-2xl md:rounded-xl p-5 shadow-2xl space-y-4 animate-slide-up select-text pointer-events-auto">
                 <div className="space-y-1">
-                  <p className="text-[10px] text-white/30 font-bold uppercase tracking-widest font-inter">
+                  <p className="text-[14px] md:text-[18px] text-white/40 md:text-white/30 font-semibold md:font-bold uppercase tracking-wide md:tracking-widest font-inter">
                     Module Overview
                   </p>
-                  <p className="text-xs text-white/70 font-semibold leading-relaxed font-figtree">
+                  <p className="text-[16px] md:text-[18px] text-white leading-snug md:leading-[1.1] font-figtree">
                     {program.description}
                   </p>
                 </div>
-                <button className="text-xs text-primaryOrange font-bold hover:text-white transition-colors flex items-center gap-1 font-inter">
-                  Explore Course
-                  <span className="text-[10px]">↳</span>
-                </button>
+                <BtnText 
+                  asButton 
+                  text="Explore Course" 
+                  variant="primary" 
+                />
               </div>
             )}
           </div>
@@ -163,33 +171,57 @@ export default function ProfessionalPrograms() {
 
   return (
     <div
-      className="block w-full overflow-hidden bg-darkBg border-t border-b border-white/5"
-      style={{ padding: "52px 0px 24px" }}
+      className="block w-full overflow-hidden bg-[#111111] border-t border-b border-white/5"
+      style={{ padding: "52px 0px 4px" }}
       ref={sectionRef}
     >
       <section className="scroll-main px-0 md:px-0">
         <div className="layout-grid flex flex-col w-full mx-auto">
-          <h2 className="txt-lg leading-tight font-medium tracking-tight mb-6 max-w-3xl font-inter">
-            Comprehensive, evidence-based education across the full spectrum of
-            health conditions.
+          <h2 className="txt-lg leading-tight font-medium tracking-tight mb-6 max-w-full md:max-w-5xl font-inter">
+            Preparing students for international education and global careers through professional readiness.
           </h2>
 
-          <button className="bg-zinc-900 border border-white/10 hover:border-primaryOrange/50 hover:bg-zinc-800 text-white px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wide flex items-center justify-between transition-all duration-300 self-start mb-12 shadow-sm font-inter w-[160px]">
-            All Courses
-            <span className="text-[10px]">↳</span>
-          </button>
+          <div className="self-start mb-12">
+            <Link
+              href="/services/academy"
+              className="group flex flex-col justify-between bg-[#222] hover:bg-[#333] transition-colors rounded-lg w-[280px] sm:w-[420px] lg:w-[460px] h-[84px] p-5 border border-white/5"
+            >
+              <span className="text-white text-[16px] md:text-[17px] font-figtree font-medium tracking-wide text-left">
+                All Courses
+              </span>
+              <div className="flex justify-end w-full">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="text-white/80 transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  <path
+                    d="M5 3v6h7"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 6l3 3-3 3"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </Link>
+          </div>
 
-          <div
-            className="relative w-full overflow-hidden"
-            style={{
-              margin: "0 calc(-50vw + 50%)",
-              width: "100vw",
-              padding: "0 calc(50vw - 50%)",
-            }}
-          >
+
+          <div className="relative w-full overflow-hidden">
             <div
               ref={sliderRef}
-              className="flex w-max gap-8 md:gap-14 pt-15 pb-60 select-none items-start"
+              className="flex w-max gap-4 md:gap-14 pt-4 pb-12 md:pt-15 md:pb-80 select-none items-start"
             >
               {renderItems()}
             </div>
@@ -202,7 +234,7 @@ export default function ProfessionalPrograms() {
         @keyframes slideUp {
           from {
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateY(20px);
           }
           to {
             opacity: 1;
@@ -210,7 +242,7 @@ export default function ProfessionalPrograms() {
           }
         }
         .animate-slide-up {
-          animation: slideUp 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+          animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
       `}</style>
     </div>

@@ -36,7 +36,7 @@ const PressSlider = () => {
     <section className="bg-black py-32 overflow-hidden border-y border-white/5">
       <div className="px-6 md:px-24 mb-16">
         <h2 className="txt-lg text-white">
-          Industry <span className="bg-primaryOrange px-3 italic">Recognition</span>
+          Industry <span className="bg-primary-orange px-3 italic">Recognition</span>
         </h2>
       </div>
 
@@ -61,7 +61,7 @@ const PressSlider = () => {
             ) : (
               <div className="flex flex-col gap-1">
                 <p className="text-white font-bold text-xl">{mention.name}</p>
-                <p className="text-primaryOrange text-sm uppercase tracking-widest">{mention.title}</p>
+                <p className="text-primary-orange text-sm uppercase tracking-widest">{mention.title}</p>
               </div>
             )}
             

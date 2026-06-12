@@ -9,206 +9,96 @@ const getSrc = (img) =>
 
 const Footer = () => {
   return (
-    <footer className="bg-black pt-5 md:pt-32 pb-1 md:pb-16 text-white border-t border-white/5">
-      <div className="layout-grid">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 lg:gap-24 mb-32">
-          {/* Logo Column - Spans 2 cols to push others right */}
-          <div className="lg:col-span-2 space-y-8">
-            <img
-              className="w-40 md:w-64 h-auto object-contain"
-              src={getSrc(footerLogo)}
-              alt="Momentor Logo"
-            />
-            <p className="text-gray-400 text-lg leading-relaxed max-w-auto font-inter">
-              Momentor is India's first education journalism + future-skills
-              mentorship platform guiding youth with clarity, skills, and global
-              career opportunities.
-            </p>
+    <footer className="bg-[#222222] text-white font-inter overflow-hidden w-screen relative left-[calc(-50vw+50%)]">
+      <div className="w-full px-6 md:px-12 lg:px-16 flex flex-col justify-between pt-16 md:pt-10 pb-0">
+        
+        {/* UPPER CONTENT CONTAINER */}
+        <div>
+          {/* Top Section */}
+          <div className="flex flex-col lg:flex-row justify-between mb-24 md:mb-12 relative z-10">
+          
+          {/* Logo Column */}
+          <div className="mb-16 lg:mb-0 w-full lg:w-[38%] shrink-0">
+            <Link href="/" className="inline-block shrink-0">
+              <img
+                className="w-[140px] md:w-[200px] h-auto object-contain shrink-0"
+                src={getSrc(footerLogo)}
+                alt="Momentor Logo"
+              />
+            </Link>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold text-lg mb-10 font-inter">
-              Navigation
-            </h4>
-            <ul className="space-y-4 text-gray-400 text-base md:text-lg font-inter">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Courses
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/journalism"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Journalism
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/gallery"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Gallery
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-bold text-lg mb-10 font-inter">
-              Social
-            </h4>
-            <ul className="space-y-4 text-gray-400 text-base md:text-lg font-inter">
-              <li>
-                <a
-                  href="#"
-                  aria-label="Follow Momentor on Twitter"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  aria-label="Follow Momentor on LinkedIn"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  aria-label="Follow Momentor on Facebook"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Facebook
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  aria-label="Follow Momentor on Instagram"
-                  className="hover:text-primaryOrange transition-colors"
-                >
-                  Instagram
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-bold text-lg mb-10 font-inter">
-              Contact Us
-            </h4>
-            <div className="space-y-6 text-gray-400 text-base md:text-lg font-inter">
-              <p className="leading-snug">
-                Have questions? We're here to guide you. Reach out to our team
-                anytime.
-              </p>
-              <div className="space-y-2">
-                <p className="text-white font-medium">+91 9876543210</p>
-                <a 
-                  href="mailto:hello@momentor.in"
-                  className="block hover:text-primaryOrange transition-colors cursor-pointer"
-                >
-                  hello@momentor.in
-                </a>
-                <p className="leading-tight">
-                  Hilite Business Park, Palazhi
-                  <br />
-                  Calicut, Kerala, India
-                </p>
-              </div>
+          {/* Menus & Socials Grid */}
+          <div className="w-full lg:w-[62%] grid grid-cols-2 sm:grid-cols-3 gap-x-8 sm:gap-x-4 gap-y-10 md:gap-y-20">
+            
+            {/* Discover Column */}
+            <div className="flex flex-col gap-3 md:gap-4 sm:col-start-1 sm:row-start-1">
+              <h4 className="text-[15px] font-medium text-white/50 mb-1">Discover</h4>
+              <ul className="flex flex-col gap-1 md:gap-1.5 text-[16px] md:text-[18px] font-medium text-white tracking-tight">
+                <li><Link href="/" className="hover:text-primary-orange transition-colors">Home</Link></li>
+                <li><Link href="/about" className="hover:text-primary-orange transition-colors">About</Link></li>
+                <li><Link href="/courses" className="hover:text-primary-orange transition-colors">Courses</Link></li>
+                <li><Link href="/journalism" className="hover:text-primary-orange transition-colors">Journalism</Link></li>
+                <li><Link href="/gallery" className="hover:text-primary-orange transition-colors">Gallery</Link></li>
+                <li><Link href="/contact" className="hover:text-primary-orange transition-colors">Contact</Link></li>
+              </ul>
             </div>
+
+            {/* Legals Column */}
+            <div className="flex flex-col gap-3 md:gap-4 sm:col-start-2 sm:row-start-1">
+              <h4 className="text-[15px] font-medium text-white/50 mb-1">Legals</h4>
+              <ul className="flex flex-col gap-1 md:gap-1.5 text-[16px] md:text-[18px] font-medium text-white tracking-tight">
+                <li><Link href="/privacy-policy" className="hover:text-primary-orange transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/cookie-policy" className="hover:text-primary-orange transition-colors">Cookie Policy</Link></li>
+                <li><Link href="/terms-conditions" className="hover:text-primary-orange transition-colors">Terms &amp; Conditions</Link></li>
+              </ul>
+            </div>
+
+            {/* Contact Column */}
+            <div className="flex flex-col gap-3 md:gap-4 col-span-2 sm:col-span-1 sm:col-start-1 sm:row-start-2 pt-4 sm:pt-0">
+              <h4 className="text-[15px] font-medium text-white/50 mb-1">Contact</h4>
+              <ul className="flex flex-col gap-1 md:gap-1.5 text-[16px] md:text-[18px] font-medium text-white tracking-tight">
+                <li><a href="tel:+917306415967" className="hover:text-primary-orange transition-colors">+91 7306415967</a></li>
+                <li><a href="mailto:mailmomentor@gmail.com" className="hover:text-primary-orange transition-colors">mailmomentor@gmail.com</a></li>
+              </ul>
+            </div>
+
+            {/* Socials Column */}
+            <div className="flex justify-start sm:justify-end gap-3 md:gap-2.5 items-start relative z-20 col-span-2 sm:col-span-1 sm:col-start-3 sm:row-start-1 pt-2 sm:pt-0">
+              <a href="https://www.instagram.com/momentor_global?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="w-10 h-10 md:w-9 md:h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-200 transition-colors shrink-0">
+                <img src="https://cdn.prod.website-files.com/69014633b3494c3d0ef793fc/6909669dc77a91308606f6fc_instagram.png" alt="Instagram" className="w-[14px] h-[14px] md:w-[12px] md:h-[12px] object-contain brightness-0" />
+              </a>
+              <a href="#" className="w-10 h-10 md:w-9 md:h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-200 transition-colors shrink-0">
+                <img src="https://cdn.prod.website-files.com/69014633b3494c3d0ef793fc/6909669dd08b57dfaa285f05_linkedin.png" alt="LinkedIn" className="w-[14px] h-[14px] md:w-[12px] md:h-[12px] object-contain brightness-0" />
+              </a>
+              <a href="#" className="w-10 h-10 md:w-9 md:h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-200 transition-colors shrink-0">
+                <img src="https://cdn.prod.website-files.com/69014633b3494c3d0ef793fc/6909669dd34631d353d10b08_youtube.png" alt="YouTube" className="w-[14px] h-[14px] md:w-[12px] md:h-[12px] object-contain brightness-0" />
+              </a>
+              <a href="#" className="w-10 h-10 md:w-9 md:h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-200 transition-colors shrink-0">
+                <img src="https://cdn.prod.website-files.com/69014633b3494c3d0ef793fc/694048b7f8badf022a9e8218_fb_icon.png" alt="Facebook" className="w-[14px] h-[14px] md:w-[12px] md:h-[12px] object-contain brightness-0" />
+              </a>
+            </div>
+            
           </div>
         </div>
+        </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-white/10 gap-8">
-          <div className="flex gap-8 text-gray-400 text-sm font-inter">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms & Conditions
-            </Link>
+        {/* BOTTOM CONTENT CONTAINER */}
+        <div className="mt-auto">
+          {/* BIG MOMENTOR TEXT */}
+          <div className="w-full flex justify-center items-end pb-4 md:pb-8">
+            <h1 className="text-[8vw] md:text-[6vw] lg:text-[5vw] leading-[0.60] font-bold text-white/[0.08] tracking-tight whitespace-nowrap select-none font-figtree">
+            Guidance Meets the Future
+            </h1>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            {/* Social Icons */}
-            <div className="flex items-center gap-8 text-white text-xl">
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="hover:text-primaryOrange transition-colors"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="hover:text-primaryOrange transition-colors"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="Twitter"
-                className="hover:text-primaryOrange transition-colors"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="hover:text-primaryOrange transition-colors"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-            </div>
+          {/* Divider */}
+          <div className="w-full h-[1px] bg-white/10"></div>
 
-            <p className="text-gray-400 text-sm font-inter">
-              MOMENTOR © 2026 All rights reserved
-            </p>
+          {/* Last Line */}
+          <div className="flex flex-col sm:flex-row justify-between items-center py-6 text-[18px] text-white/40 font-medium tracking-wide">
+            <p className="mb-2 sm:mb-0">2026 © Momentor</p>
+            <p>All rights reserved</p>
           </div>
         </div>
       </div>

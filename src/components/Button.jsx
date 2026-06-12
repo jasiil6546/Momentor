@@ -2,7 +2,7 @@ import React from "react";
 
 const Button = ({
   text = "Click",
-  bg = "bg-primaryOrange",
+  bg = "bg-primary-orange",
   hover = "hover:bg-white hover:text-black",
   className = "",
 }) => {
